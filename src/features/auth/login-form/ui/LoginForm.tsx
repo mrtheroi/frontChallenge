@@ -1,4 +1,5 @@
 import { useForm } from '@tanstack/react-form'
+import { Lock, LogIn, Mail } from 'lucide-react'
 
 import { Button } from '@/shared/ui/button'
 import { Input } from '@/shared/ui/input'
@@ -57,18 +58,25 @@ export function LoginForm({ onSuccess }: LoginFormProps) {
         }}
       >
         {(field) => (
-          <div className="flex flex-col gap-2">
-            <Label htmlFor={field.name}>Email</Label>
-            <Input
-              id={field.name}
-              name={field.name}
-              type="email"
-              autoComplete="email"
-              value={field.state.value}
-              onBlur={field.handleBlur}
-              onChange={(e) => field.handleChange(e.target.value)}
-              aria-invalid={field.state.meta.errors.length > 0}
-            />
+          <div className="flex flex-col gap-1.5">
+            <Label htmlFor={field.name} className="text-xs text-slate-600">
+              Email
+            </Label>
+            <div className="relative">
+              <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+              <Input
+                id={field.name}
+                name={field.name}
+                type="email"
+                autoComplete="email"
+                placeholder="ana.martinez@example.com"
+                className="pl-9"
+                value={field.state.value}
+                onBlur={field.handleBlur}
+                onChange={(e) => field.handleChange(e.target.value)}
+                aria-invalid={field.state.meta.errors.length > 0}
+              />
+            </div>
             {field.state.meta.errors.length > 0 && (
               <p role="alert" className="text-xs text-red-600">
                 {String(field.state.meta.errors[0])}
@@ -88,18 +96,25 @@ export function LoginForm({ onSuccess }: LoginFormProps) {
         }}
       >
         {(field) => (
-          <div className="flex flex-col gap-2">
-            <Label htmlFor={field.name}>Contraseña</Label>
-            <Input
-              id={field.name}
-              name={field.name}
-              type="password"
-              autoComplete="current-password"
-              value={field.state.value}
-              onBlur={field.handleBlur}
-              onChange={(e) => field.handleChange(e.target.value)}
-              aria-invalid={field.state.meta.errors.length > 0}
-            />
+          <div className="flex flex-col gap-1.5">
+            <Label htmlFor={field.name} className="text-xs text-slate-600">
+              Contraseña
+            </Label>
+            <div className="relative">
+              <Lock className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+              <Input
+                id={field.name}
+                name={field.name}
+                type="password"
+                autoComplete="current-password"
+                placeholder="••••••••"
+                className="pl-9"
+                value={field.state.value}
+                onBlur={field.handleBlur}
+                onChange={(e) => field.handleChange(e.target.value)}
+                aria-invalid={field.state.meta.errors.length > 0}
+              />
+            </div>
             {field.state.meta.errors.length > 0 && (
               <p role="alert" className="text-xs text-red-600">
                 {String(field.state.meta.errors[0])}
@@ -111,8 +126,20 @@ export function LoginForm({ onSuccess }: LoginFormProps) {
 
       <form.Subscribe selector={(state) => [state.canSubmit, state.isSubmitting]}>
         {([canSubmit, isSubmitting]) => (
-          <Button type="submit" disabled={!canSubmit || isSubmitting || mutation.isPending}>
-            {isSubmitting || mutation.isPending ? 'Ingresando…' : 'Ingresar'}
+          <Button
+            type="submit"
+            variant="primary"
+            className="mt-2 w-full"
+            disabled={!canSubmit || isSubmitting || mutation.isPending}
+          >
+            {isSubmitting || mutation.isPending ? (
+              'Ingresando…'
+            ) : (
+              <>
+                <LogIn className="h-4 w-4" />
+                Ingresar
+              </>
+            )}
           </Button>
         )}
       </form.Subscribe>
